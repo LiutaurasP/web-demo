@@ -42,6 +42,7 @@ main {
   display: flex;
   flex-direction: column;
   container-type: inline-size;
+  overflow: clip;
   justify-content: space-between;
 }
 header, .message { margin-inline: var(--gutter); }
@@ -61,14 +62,26 @@ header {
 .wordmark span { color: var(--orange); }
 .status {
   display: flex;
-  align-items: center;
-  gap: .55rem;
-  font-size: clamp(.875rem, 1.85cqw, 1.125rem);
-  line-height: 1.2;
+  align-items: stretch;
+  gap: .72em;
+  background: var(--orange);
+  color: var(--ink);
+  overflow: hidden;
+  border-radius: 3px;
+  font-size: clamp(1rem, 2.26cqw, 1.375rem);
+  line-height: 1.15;
   font-weight: 700;
-  letter-spacing: -.015em;
+  letter-spacing: -.02em;
+  text-align: center;
+  text-wrap: balance;
 }
-.status svg { flex: none; width: 1.5em; height: 1.5em; }
+.status::before, .status::after {
+  content: "";
+  width: 1.14em;
+  flex: none;
+  background: repeating-linear-gradient(-60deg, var(--ink) 0 .28em, transparent .28em .6em);
+}
+.status span { padding-block: .62em; }
 .message { padding-block: clamp(2rem, 5svh, 5rem); }
 h1 {
   font-size: clamp(2.6rem, 8.93cqw, 7rem);
@@ -112,7 +125,11 @@ a svg { width: 1.22em; height: 1.22em; flex: none; }
   border: 1.5px solid var(--ink);
   padding: .86em 1.28em;
 }
-.street { display: block; }
+.street {
+  /* The source has a couple of transparent pixels around the façades. */
+  width: calc(100% + 6px);
+  margin: 0 -3px -2px;
+}
 @media (min-width: 1030px) and (min-aspect-ratio: 1/1) {
   .description { text-wrap: balance; }
 }
@@ -128,8 +145,10 @@ a svg { width: 1.22em; height: 1.22em; flex: none; }
 .scene {
   position: absolute;
   z-index: 1;
-  width: 100%;
-  top: max(-22.5cqw, 100% - 177.77778cqw);
+  /* Join the two streets at the brick chimney, 25px into the 1080px poster. */
+  right: 0;
+  width: 102.4%;
+  top: max(-23.6cqw, 100% - 182.04444cqw);
   container-type: inline-size;
 }
 .sign {
@@ -157,7 +176,7 @@ h2 {
   white-space: nowrap;
 }
 .vote svg { color: var(--orange); width: 1.12em; height: 1.12em; }
-#feedback { position: fixed; }
+#feedback { position: fixed; z-index: 3; }
 #feedback:not(:empty) {
   inset: auto auto max(1.4rem, env(safe-area-inset-bottom)) 50%;
   transform: translateX(-50%);
@@ -180,15 +199,15 @@ h2 {
   a:active { transform: translateY(2px); }
 }
 @container (width < 620px) {
-  .status .full { display: none; }
-  .status .page { display: inline-block; }
-  .status .page::first-letter { text-transform: uppercase; }
+  .status { font-size: .96rem; gap: .55em; }
+  .status::before, .status::after { width: .86em; }
   .socials a { font-size: .925rem; padding: .8em .86em; gap: .4em; }
 }
 @container (width < 510px) {
   .socials { flex-wrap: nowrap; gap: .45rem; }
   .socials a { font-size: .875rem; padding-inline: .35em; flex: auto; }
-  .status { font-size: .8rem; }
+  .status { font-size: .875rem; gap: .43em; }
+  .status span { padding-block: .48em; }
 }
 @container (width < 255px) {
   .vote { font-size: .9rem; padding: .65em 1.15em; }
@@ -214,7 +233,7 @@ h2 {
   .street { display: none; }
   header { gap: .5rem; padding-top: max(1.4rem, env(safe-area-inset-top)); }
   .wordmark { font-size: clamp(1.45rem, 6.7vw, 2.25rem); }
-  .status { font-size: clamp(.8rem, 3.35vw, 1rem); gap: .4em; }
+  .status { font-size: clamp(.875rem, 3.55vw, 1.125rem); gap: .45em; }
   .message { padding-block: clamp(1.5rem, 4svh, 3.5rem) clamp(1.5rem, 3.5svh, 3.25rem); }
   h1 { font-size: clamp(2rem, 9.8vw, 4.75rem); }
   .description { font-size: clamp(1rem, 3.9vw, 1.35rem); margin-top: 1rem; line-height: 1.4; max-width: 31em; }
@@ -222,18 +241,27 @@ h2 {
   .socials a { font-size: clamp(.875rem, 3.65vw, 1.1rem); padding: .78em 1.14em; }
   .poster { container-type: size; min-height: 0; }
   .scene {
-    width: min(100%, 71.5cqh);
+    width: min(108%, 71.5cqh);
     left: 50%;
-    transform: translateX(-50%);
-    top: max(-25cqw, -17.875cqh, 100% - 177.77778cqw);
+    right: auto;
+    transform: translateX(-48.65%);
+    top: max(-27cqw, -17.875cqh, 100% - 192cqw);
   }
-  .poster::before {
+  /* Let the street continue right up to each outside wall, behind the sign. */
+  .scene > img {
+    clip-path: polygon(0 0, 100% 0, 100% 77%, 95.35% 77%, 95.35% 100%,
+                       2.35% 100%, 2.35% 82%, 0 82%);
+  }
+  .poster::before, .poster::after {
     content: "";
     position: absolute;
-    inset: auto 0 0;
+    bottom: -2px;
+    left: -3px;
+    width: calc(50% + 4px);
     height: 15.5cqh;
-    background: url("./assets/street.webp") left bottom / auto 100% repeat-x;
+    background: url("./assets/street.webp") left bottom / cover no-repeat;
   }
+  .poster::after { left: auto; right: -3px; background-position: right bottom; }
   .sign { gap: 3.1cqw; }
 }
 @media (max-width: 490px) {
@@ -241,7 +269,8 @@ h2 {
 }
 @media (max-width: 360px) {
   .intro { --gutter: 4.75vw; }
-  .status { font-size: .77rem; }
+  .status { font-size: .875rem; }
+  .status span { padding-block: .3em; }
   .socials a { gap: .34em; font-size: .84rem; }
 }
 @media (max-height: 730px) and (orientation: portrait) {
@@ -251,6 +280,7 @@ h2 {
   .socials { margin-top: 1rem; }
 }
 @media (max-height: 635px) and (orientation: portrait) {
+  main { grid-template-rows: auto minmax(17.25rem, 1fr); }
   header { padding-top: .72rem; }
   .message { padding-block: .72rem; }
   .description { margin-top: .5rem; line-height: 1.29; }
@@ -273,7 +303,7 @@ h2 {
   .socials { gap: .3rem; }
   .socials a { font-size: .83rem; }
   .wordmark { font-size: 1.36rem; }
-  .status { font-size: .76rem; }
+  .status { font-size: .83rem; }
   .description { line-height: 1.25; }
   .street { max-height: 12svh; }
 }

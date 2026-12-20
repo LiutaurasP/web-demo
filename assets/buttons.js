@@ -20,6 +20,9 @@
     }
 
     // Until a link is supplied, keep visitors here and explain on activation.
+    button.removeAttribute('href');
+    button.setAttribute('role','button');
+    button.tabIndex = 0;
     const label = key === 'brightlands' ? 'voting' : button.textContent.trim();
     const message = 'Our ' + label + ' link isn’t available yet.';
     button.title = message;
