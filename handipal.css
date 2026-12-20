@@ -1,0 +1,279 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/DMSans400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/DMSans700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url("./assets/Lora700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --cream: #f6f2ec;
+  --ink: #1a2a33;
+  --clay: #ab4617;
+  --orange: #f3813f;
+  --blue: #2e678a;
+  color: var(--ink);
+  background: var(--cream);
+  font: 400 100%/1.5 "DM Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body, p, h1, h2 { margin: 0; }
+img, svg { display: block; }
+img { width: 100%; height: auto; }
+h1, h2 { font-family: Lora, Georgia, serif; font-weight: 700; }
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(33vw, 69svh, 44vw);
+}
+.intro {
+  --gutter: clamp(2rem, 5.3vw, 9rem);
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  justify-content: space-between;
+}
+header, .message { margin-inline: var(--gutter); }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: clamp(1.75rem, 6svh, 5rem);
+}
+.wordmark {
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4.65cqw, 3.25rem);
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.wordmark span { color: var(--orange); }
+.status {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: clamp(.875rem, 1.85cqw, 1.125rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.status svg { flex: none; width: 1.5em; height: 1.5em; }
+.message { padding-block: clamp(2rem, 5svh, 5rem); }
+h1 {
+  font-size: clamp(2.6rem, 8.93cqw, 7rem);
+  letter-spacing: -.034em;
+  line-height: 1.07;
+}
+h1 span { display: block; color: var(--clay); }
+.description {
+  margin-top: clamp(1.3rem, 3.4svh, 2.4rem);
+  font-size: clamp(1.125rem, 2.62cqw, 1.65rem);
+  line-height: 1.48;
+  max-width: 27em;
+  letter-spacing: -.017em;
+  text-wrap: pretty;
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(.55rem, 1.6cqw, 1.2rem);
+  margin-top: clamp(1.8rem, 4.8svh, 3.5rem);
+}
+a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .56em;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  border-radius: .55em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+a svg { width: 1.22em; height: 1.22em; flex: none; }
+.socials a {
+  font-size: clamp(1rem, 2.04cqw, 1.25rem);
+  border: 1.5px solid var(--ink);
+  padding: .86em 1.28em;
+}
+.street { display: block; }
+@media (min-width: 1030px) and (min-aspect-ratio: 1/1) {
+  .description { text-wrap: balance; }
+}
+
+/* Preserve the poster's proportions. The sign and its type scale together. */
+.poster {
+  position: relative;
+  overflow: hidden;
+  background: var(--orange);
+  container-type: inline-size;
+  min-height: min(44vw,100svh);
+}
+.scene {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  top: max(-22.5cqw, 100% - 177.77778cqw);
+  container-type: inline-size;
+}
+.sign {
+  position: absolute;
+  inset: 21.6% 10.2% auto;
+  height: 27.1%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3.8cqw;
+  text-align: center;
+  transform: rotate(-.85deg);
+}
+h2 {
+  font-size: 7.55cqw;
+  letter-spacing: -.027em;
+  line-height: 1.06;
+}
+.vote {
+  color: white;
+  background: var(--ink);
+  font-size: clamp(1rem, 3.6cqw, 1.875rem);
+  padding: .77em 1.55em;
+  white-space: nowrap;
+}
+.vote svg { color: var(--orange); width: 1.12em; height: 1.12em; }
+#feedback { position: fixed; }
+#feedback:not(:empty) {
+  inset: auto auto max(1.4rem, env(safe-area-inset-bottom)) 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 2px 12px #0002;
+  border-radius: .55rem;
+  padding: .8rem 1.25rem;
+  text-align: center;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .socials a:hover { color: var(--cream); background: var(--ink); }
+  .vote:hover { background: var(--blue); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: background-color .15s, color .15s, transform .15s; }
+  a:active { transform: translateY(2px); }
+}
+@container (width < 620px) {
+  .status .full { display: none; }
+  .status .page { display: inline-block; }
+  .status .page::first-letter { text-transform: uppercase; }
+  .socials a { font-size: .925rem; padding: .8em .86em; gap: .4em; }
+}
+@container (width < 510px) {
+  .socials { flex-wrap: nowrap; gap: .45rem; }
+  .socials a { font-size: .875rem; padding-inline: .35em; flex: auto; }
+  .status { font-size: .8rem; }
+}
+@container (width < 255px) {
+  .vote { font-size: .9rem; padding: .65em 1.15em; }
+  .sign { gap: 2.4cqw; }
+}
+@media (min-aspect-ratio: 2/1) {
+  .street { height: min(16cqw, 18svh); object-fit: cover; object-position: center top; }
+  .message { padding-block: 3svh; }
+  h1 { font-size: min(8.93cqw, 11svh, 7rem); }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  .intro { --gutter: 3.8vw; }
+  .wordmark { font-size: 1.55rem; }
+  header { gap: .5rem; padding-top: 5svh; }
+  .message { padding-block: 4svh; }
+  h1 { font-size: 9.15cqw; }
+  .description { font-size: 1rem; line-height: 1.36; margin-top: 3.25svh; }
+  .socials { margin-top: 4svh; }
+}
+@media (max-width: 545px), (max-aspect-ratio: 1/1) {
+  main { grid-template-columns: 100%; grid-template-rows: auto minmax(18.5rem, 1fr); }
+  .intro { --gutter: 6vw; }
+  .street { display: none; }
+  header { gap: .5rem; padding-top: max(1.4rem, env(safe-area-inset-top)); }
+  .wordmark { font-size: clamp(1.45rem, 6.7vw, 2.25rem); }
+  .status { font-size: clamp(.8rem, 3.35vw, 1rem); gap: .4em; }
+  .message { padding-block: clamp(1.5rem, 4svh, 3.5rem) clamp(1.5rem, 3.5svh, 3.25rem); }
+  h1 { font-size: clamp(2rem, 9.8vw, 4.75rem); }
+  .description { font-size: clamp(1rem, 3.9vw, 1.35rem); margin-top: 1rem; line-height: 1.4; max-width: 31em; }
+  .socials { flex-wrap: nowrap; gap: clamp(.38rem, 1.9vw, 1rem); margin-top: 1.3rem; }
+  .socials a { font-size: clamp(.875rem, 3.65vw, 1.1rem); padding: .78em 1.14em; }
+  .poster { container-type: size; min-height: 0; }
+  .scene {
+    width: min(100%, 71.5cqh);
+    left: 50%;
+    transform: translateX(-50%);
+    top: max(-25cqw, -17.875cqh, 100% - 177.77778cqw);
+  }
+  .poster::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 15.5cqh;
+    background: url("./assets/street.webp") left bottom / auto 100% repeat-x;
+  }
+  .sign { gap: 3.1cqw; }
+}
+@media (max-width: 490px) {
+  .socials a { padding-inline: .35em; flex: auto; }
+}
+@media (max-width: 360px) {
+  .intro { --gutter: 4.75vw; }
+  .status { font-size: .77rem; }
+  .socials a { gap: .34em; font-size: .84rem; }
+}
+@media (max-height: 730px) and (orientation: portrait) {
+  header { padding-top: 1rem; }
+  .description { margin-top: .75rem; }
+  .message { padding-block: 1.35rem 1.2rem; }
+  .socials { margin-top: 1rem; }
+}
+@media (max-height: 635px) and (orientation: portrait) {
+  header { padding-top: .72rem; }
+  .message { padding-block: .72rem; }
+  .description { margin-top: .5rem; line-height: 1.29; }
+  .socials { margin-top: .65rem; }
+}
+@media (max-height: 450px) and (min-width: 546px) {
+  header { padding-top: 4svh; }
+  .message { padding-block: 3.2svh; }
+  h1 { font-size: min(9.15cqw, 11svh); }
+  .description { max-width: 100%; line-height: 1.28; }
+  .street { max-height: 18svh; object-fit: cover; object-position: top; }
+}
+@media (orientation: portrait) and (max-height: 770px) and (min-width: 500px) {
+  h1 { font-size: min(9vw, 7.5svh); }
+  .message { padding-block: 3svh; }
+  .description { font-size: 1.05rem; }
+}
+@media (orientation: landscape) and (max-width: 630px) {
+  .intro { --gutter: 3vw; }
+  .socials { gap: .3rem; }
+  .socials a { font-size: .83rem; }
+  .wordmark { font-size: 1.36rem; }
+  .status { font-size: .76rem; }
+  .description { line-height: 1.25; }
+  .street { max-height: 12svh; }
+}
